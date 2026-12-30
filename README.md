@@ -6,11 +6,11 @@
 -->
 
 <p align="center">
-  <img src="banner.jpg" alt="Rina Music Bot Banner" width="100%" />
+  <img src="banner.jpg" alt="Kaaju Bot Banner" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/Shadow-Black-YT/Rina-Music/blob/main/LICENSE">
+  <a href="https://github.com/pg6372727-star/Kaaju-Music/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-e11d2e?style=for-the-badge&logo=github&logoColor=white" alt="MIT License" />
   </a>
   <a href="#">
@@ -40,24 +40,24 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Shadow-Black-YT">
-    <img src="https://img.shields.io/badge/GitHub-Shadow--Black--YT-181717?style=flat-square&logo=github" alt="Shadow-Black-YT" />
+  <a href="https://github.com/pg6372727-star">
+    <img src="https://img.shields.io/badge/GitHub-Shadow--Black--YT-181717?style=flat-square&logo=github" alt="pg6372727-star" />
   </a>
-  <img src="https://komarev.com/ghpvc/?username=Shadow-Black-YT&repo=Rina-Music&label=Repository+Views&color=e11d2e&style=flat-square" alt="Views" />
-  <img src="https://img.shields.io/github/stars/Shadow-Black-YT/Rina-Music?color=e11d2e&style=flat-square&logo=github" alt="Stars" />
-  <img src="https://img.shields.io/github/forks/Shadow-Black-YT/Rina-Music?color=e11d2e&style=flat-square&logo=github" alt="Forks" />
-  <img src="https://img.shields.io/github/languages/top/Shadow-Black-YT/Rina-Music?color=f0db4f&style=flat-square" alt="JavaScript" />
+  <img src="https://komarev.com/ghpvc/?username=pg6372727-star&repo=Kaaju-Music&label=Repository+Views&color=e11d2e&style=flat-square" alt="Views" />
+  <img src="https://img.shields.io/github/stars/pg6372727-star/Kaaju-Music?color=e11d2e&style=flat-square&logo=github" alt="Stars" />
+  <img src="https://img.shields.io/github/forks/pg6372727-star/Kaaju-Music?color=e11d2e&style=flat-square&logo=github" alt="Forks" />
+  <img src="https://img.shields.io/github/languages/top/pg6372727-star/Kaaju-Music?color=f0db4f&style=flat-square" alt="JavaScript" />
 </p>
 
 <br />
 
 ---
 
-## 🌟 Why Rina Music?
+## 🌟 Why Kaaju?
 
 <p align="center">
-  <b>Rina Music is the first Discord music bot with <u>auto-syncing custom application emojis</u>.</b><br />
-  No more manually uploading emojis or updating emoji IDs. Rina automatically syncs your icon<br />
+  <b>Kaaju is the first Discord music bot with <u>auto-syncing custom application emojis</u>.</b><br />
+  No more manually uploading emojis or updating emoji IDs. Kaaju automatically syncs your icon<br />
   pack to Discord's application emojis — just drop your PNG files and they appear everywhere.
 </p>
 
@@ -66,7 +66,7 @@
     <td width="25%" align="center">
       <h3>🔄 Auto-Sync Emojis</h3>
       <p><i>World-first feature</i></p>
-      <p>Drop <code>.png</code> icons into <code>/icoms</code> and Rina syncs them as Discord application emojis. No manual uploads, no hardcoded IDs. Deploy once, update anytime.</p>
+      <p>Drop <code>.png</code> icons into <code>/icoms</code> and Kaaju syncs them as Discord application emojis. No manual uploads, no hardcoded IDs. Deploy once, update anytime.</p>
     </td>
     <td width="25%" align="center">
       <h3>🎨 Rich Now-Playing UI</h3>
@@ -155,8 +155,8 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/Shadow-Black-YT/Rina-Music.git
-cd Rina-Music
+git clone https://github.com/pg6372727-star/Kaaju-Music.git
+cd Kaaju-Music
 
 # Install all dependencies
 npm install
@@ -179,7 +179,7 @@ Edit your `.env` file with real values:
 # Required
 DISCORD_TOKEN=your_bot_token_here
 OWNER_IDS=your_discord_user_id
-SQLITE_PATH=storage/sonic.sqlite
+SQLITE_PATH=storage/kaaju.sqlite
 
 # Optional — Spotify Support
 SPOTIFY_CLIENT_ID=your_spotify_client_id
@@ -252,7 +252,7 @@ LAVALINK_NODE1_PASSWORD=youshallnotpass
 
 ## 🔄 Auto-Sync Emoji System — World First
 
-Rina Music is the **first Discord music bot** with a fully automated custom emoji management system.
+Kaaju is the **first Discord music bot** with a fully automated custom emoji management system.
 
 ### How It Works
 
@@ -296,7 +296,7 @@ applicationEmojis: {
 ## 🏗️ Project Architecture
 
 ```
-Rina-Music/
+Kaaju-Music/
 │
 ├── 📄 bot.js                         # Client initialization & event wiring
 ├── 📄 config.js                      # Environment-based configuration (safe to commit)
@@ -385,7 +385,7 @@ Rina-Music/
 
 ## 🌍 Internationalization
 
-Rina Music speaks your language. Full translation coverage for all commands and UI.
+Kaaju speaks your language. Full translation coverage for all commands and UI.
 
 | Code | Language | Coverage |
 |------|----------|----------|
@@ -423,7 +423,7 @@ We welcome contributions! Here's how to get started:
 This project is licensed under the **MIT License** — see [`LICENSE`](LICENSE) for the full text.
 
 ```
-MIT License — Copyright (c) 2026 Rina Music Contributors
+MIT License — Copyright (c) 2026 Kaaju Contributors
 
 Free to use, modify, distribute, and sublicense.
 No warranty. Use at your own risk.
@@ -434,8 +434,8 @@ No warranty. Use at your own risk.
 ## ⭐ Star History
 
 <p align="center">
-  <a href="https://star-history.com/#Shadow-Black-YT/Rina-Music&Date">
-    <img src="https://api.star-history.com/svg?repos=Shadow-Black-YT/Rina-Music&type=Date" alt="Star History Chart" width="600" />
+  <a href="https://star-history.com/#pg6372727-star/Kaaju-Music&Date">
+    <img src="https://api.star-history.com/svg?repos=pg6372727-star/Kaaju-Music&type=Date" alt="Star History Chart" width="600" />
   </a>
 </p>
 
@@ -444,7 +444,7 @@ No warranty. Use at your own risk.
 ## 🔗 Links
 
 <p align="center">
-  <a href="https://github.com/Shadow-Black-YT">
+  <a href="https://github.com/pg6372727-star">
     <img src="https://img.shields.io/badge/GitHub-Shadow--Black--YT-181717?style=for-the-badge&logo=github" alt="GitHub" />
   </a>
   &nbsp;
@@ -460,9 +460,9 @@ No warranty. Use at your own risk.
 ---
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=E11D2E&center=true&vCenter=true&width=500&lines=First+Music+Bot+with+Auto-Sync+Emojis;Drop+your+icons.+Rina+handles+the+rest.;Star+%E2%AD%90+if+you+find+this+useful!" alt="Footer Tagline" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=E11D2E&center=true&vCenter=true&width=500&lines=First+Music+Bot+with+Auto-Sync+Emojis;Drop+your+icons.+Kaaju+handles+the+rest.;Star+%E2%AD%90+if+you+find+this+useful!" alt="Footer Tagline" />
 </p>
 
 <p align="center">
-  <sub>Built with ❤️ by <a href="https://github.com/Shadow-Black-YT">Shadow-Black-YT</a> • Play with soul. 🎵</sub>
+  <sub>Built with ❤️ by <a href="https://github.com/pg6372727-star">pg6372727-star</a> • Play with soul. 🎵</sub>
 </p>
