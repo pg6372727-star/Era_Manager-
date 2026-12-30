@@ -295,7 +295,7 @@ module.exports = {
             support: "Support Server",
             website: "Website"
         },
-        footer: "Thank you for using {botName}!",
+        footer: "Thank you for using our bot!",
         errors: {
             title: "## ❌ Error",
             message: "An error occurred while generating the invite link.\nPlease try again later."
