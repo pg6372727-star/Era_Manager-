@@ -15,7 +15,7 @@ module.exports = {
   customEmoji: process.env.CUSTOM_EMOJI !== "false",
   emojiTheme: process.env.EMOJI_THEME || "redwhite",
   helpBannerUrl: process.env.HELP_BANNER_URL || "",
-  activityName: process.env.ACTIVITY_NAME || "! ꜱᴏɴɪᴄ 💤 | Music",
+  activityName: process.env.ACTIVITY_NAME || "Kaaju 💤 | Music",
   activityType: process.env.ACTIVITY_TYPE || "WATCHING",
   activityStatus: process.env.ACTIVITY_STATUS || "idle",
   SupportServer: process.env.SUPPORT_SERVER || "",
@@ -36,19 +36,12 @@ module.exports = {
   },
   
   nodes: [
-    ...(process.env.LAVALINK_NODE1_HOST && process.env.LAVALINK_NODE1_PASSWORD ? [{
-      name: process.env.LAVALINK_NODE1_NAME || "Primary Node",
-      password: process.env.LAVALINK_NODE1_PASSWORD,
-      host: process.env.LAVALINK_NODE1_HOST,
-      port: parseInt(process.env.LAVALINK_NODE1_PORT, 10) || 2333,
-      secure: process.env.LAVALINK_NODE1_SECURE !== "false"
-    }] : []),
-    ...(process.env.LAVALINK_NODE2_HOST && process.env.LAVALINK_NODE2_PASSWORD ? [{
-      name: process.env.LAVALINK_NODE2_NAME || "Fallback Node",
-      password: process.env.LAVALINK_NODE2_PASSWORD,
-      host: process.env.LAVALINK_NODE2_HOST,
-      port: parseInt(process.env.LAVALINK_NODE2_PORT, 10) || 2333,
-      secure: process.env.LAVALINK_NODE2_SECURE !== "false"
-    }] : [])
+    {
+      name: "CrateHost Free",
+      host: "lavalink-free.cratehost.in",
+      port: 443,
+      password: "https://cratehost.in",
+      secure: true
+    }
   ]
 }
