@@ -16,6 +16,7 @@ class LavalinkNodeManager {
         this.client = client;
         this.nodes = new Map();
         this.nodeStatus = new Map();
+        this.everConnectedNodes = new Set();
         this.healthCheckInterval = null;
         this.connectLoopInterval = null;
         this.riffy = null;
@@ -328,6 +329,7 @@ class LavalinkNodeManager {
         this.riffy.on('nodeConnect', (node) => {
             const nodeId = this.findNodeIdByName(node.name);
             if (nodeId) {
+                this.everConnectedNodes.add(nodeId);
                 this.nodeStatus.set(nodeId, {
                     online: true,
                     lastCheck: new Date(),
@@ -346,7 +348,7 @@ class LavalinkNodeManager {
             }
         });
 
-        this.riffy.on('nodeDisconnect', (node) => {
+        this.riffy.on('nodeDisconnect', (node, reason) => {
             const nodeId = this.findNodeIdByName(node.name);
             if (nodeId) {
                 const status = this.nodeStatus.get(nodeId) || {};
@@ -354,13 +356,29 @@ class LavalinkNodeManager {
                     ...status,
                     online: false,
                     lastCheck: new Date(),
-                    lastError: 'Disconnected'
+                    lastError: reason?.message || reason || 'Disconnected'
                 });
                 const availableCount = this.getConnectedNodeCount();
                 const totalCount = this.getTotalNodeCount();
                 const lang = getLangSync();
-                console.log(`${colors.cyan}[ LAVALINK ][NODE ]${colors.reset} ${colors.red}${lang.console?.lavalink?.nodeDisconnected?.replace('{name}', node.name).replace('{host}', node.host).replace('{port}', node.port).replace('{available}', availableCount).replace('{total}', totalCount) || `Disconnected: ${node.name} (${node.host}:${node.port}) • ${availableCount}/${totalCount} up`}${colors.reset}`);
+                console.log(`${colors.cyan}[ LAVALINK ][NODE ]${colors.reset} ${colors.red}${lang.console?.lavalink?.nodeDisconnected?.replace('{name}', node.name).replace('{host}', node.host).replace('{port}', node.port).replace('{available}', availableCount).replace('{total}', totalCount) || `Disconnected: ${node.name} (${node.host}:${node.port}) • reason: ${reason?.message || reason || 'not provided'} • ${availableCount}/${totalCount} up`}${colors.reset}`);
             }
+        });
+
+        this.riffy.on('nodeReconnect', (node) => {
+            const nodeId = this.findNodeIdByName(node.name);
+            if (!nodeId) return;
+
+            this.everConnectedNodes.add(nodeId);
+            this.nodeStatus.set(nodeId, {
+                online: true,
+                lastCheck: new Date(),
+                lastError: null
+            });
+
+            const availableCount = this.getConnectedNodeCount();
+            const totalCount = this.getTotalNodeCount();
+            console.log(`${colors.cyan}[ LAVALINK ][NODE ]${colors.reset} ${colors.green}Reconnected: ${node.name} (${node.host}:${node.port}) • ${availableCount}/${totalCount} up${colors.reset}`);
         });
 
         this.riffy.on('nodeError', (node, error) => {
@@ -581,7 +599,11 @@ class LavalinkNodeManager {
             const connected = this.getConnectedNodeCount();
             const total = this.getTotalNodeCount();
             const lang = getLangSync();
-            console.log(`${colors.cyan}[ LAVALINK ][STATUS]${colors.reset} ${connected > 0 ? colors.green : colors.red}${lang.console?.lavalink?.nodeStatusReport?.replace('{connected}', connected).replace('{total}', total) || `Node Status: ${connected}/${total} connected`}${colors.reset}`);
+            const neverConnected = connected === 0 && this.everConnectedNodes.size === 0;
+            const statusMessage = neverConnected
+                ? `Node Status: 0/${total} connected (initial connection pending)`
+                : (lang.console?.lavalink?.nodeStatusReport?.replace('{connected}', connected).replace('{total}', total) || `Node Status: ${connected}/${total} connected`);
+            console.log(`${colors.cyan}[ LAVALINK ][STATUS]${colors.reset} ${connected > 0 ? colors.green : colors.yellow}${statusMessage}${colors.reset}`);
         }, 5000);
     }
 
