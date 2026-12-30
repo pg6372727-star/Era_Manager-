@@ -112,7 +112,7 @@ module.exports = {
             const searchQuery = isHttpUrl(query) || /^[a-z][a-z0-9_-]*:/i.test(query)
                 ? query
                 : `${defaultPrefix}:${query}`;
-            const searchQueries = !/^https?:\/\//i.test(query) && !/^[a-z][a-z0-9_-]*:/i.test(query) && defaultSource === 'all'
+            const searchQueries = !isHttpUrl(query) && !/^[a-z][a-z0-9_-]*:/i.test(query) && defaultSource === 'all'
                 ? Object.values(sourcePrefixes).map(prefix => `${prefix}:${query}`)
                 : [searchQuery];
 
@@ -389,7 +389,7 @@ module.exports = {
                 const addedCount = queuedTracks || (tracksToQueue.length ? Math.min(tracksToQueue.length, maxTracks) : 0);
                 const firstPosition = Math.max(1, currentOffset + player.queue.length - addedCount + 1);
                 const playlistName = String(trackInfo.playlistName || 'Playlist').slice(0, 100);
-                const playlistUrl = /^https?:\/\//i.test(query) ? query : null;
+                const playlistUrl = isHttpUrl(query) ? query : null;
                 const playlistLabel = playlistUrl ? `[${playlistName}](${playlistUrl})` : playlistName;
                 container.addTextDisplayComponents((textDisplay) => textDisplay.setContent(
                     `### Playlist Enqueued\nAdded playlist **${playlistLabel}** with **${addedCount}** tracks to the queue.\n\n• Requested by <@${interaction.user.id}>\n• Position \`#${firstPosition} - #${currentOffset + player.queue.length}\``
