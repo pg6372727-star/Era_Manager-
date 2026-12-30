@@ -97,10 +97,10 @@ client.on("clientReady", async () => {
     // Keep the requested idle Watching status; never switch to Listening.
     client.user.setPresence({
         status: "idle",
-        activities: [{ name: "Sonic 💤 | Sonic Developer", type: ActivityType.Watching }]
+        activities: [{ name: "Kaaju 💤 | Music", type: ActivityType.Watching }]
     });
     console.log(`${colors.cyan}[ SYSTEM ]${colors.reset} ${colors.green}${lang.console?.bot?.clientLogged?.replace('{tag}', client.user.tag) || `Client logged as ${client.user.tag}`}${colors.reset}`);
-    console.log(`${colors.cyan}[ VERSION ]${colors.reset} ${colors.green}Sonic 💤 v2.2.7${colors.reset}`);
+    console.log(`${colors.cyan}[ VERSION ]${colors.reset} ${colors.green}Kaaju 💤${colors.reset}`);
     console.log(`${colors.cyan}[ MUSIC ]${colors.reset} ${colors.green}${lang.console?.bot?.musicSystemReady || 'Riffy Music System Ready 🎵'}${colors.reset}`);
    
     // Set global client reference for emoji system
