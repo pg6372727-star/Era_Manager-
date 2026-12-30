@@ -4,7 +4,8 @@ const { DatabaseSync } = require('node:sqlite');
 
 // SQLite is local, persistent storage. Override SQLITE_PATH if the host uses
 // a dedicated persistent-volume mount.
-// Keep the legacy filename by default so existing deployments retain their saved data.\nconst configuredPath = process.env.SQLITE_PATH || path.join(__dirname, 'storage', 'sonic.sqlite');
+// Keep the legacy filename by default so existing deployments retain their saved data.
+const configuredPath = process.env.SQLITE_PATH || path.join(__dirname, 'storage', 'sonic.sqlite');
 const databasePath = path.isAbsolute(configuredPath) ? configuredPath : path.join(__dirname, configuredPath);
 fs.mkdirSync(path.dirname(databasePath), { recursive: true });
 
