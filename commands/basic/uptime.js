@@ -10,7 +10,7 @@ const { safeDeferReply, buildPaleCard, handleCommandError } = require('../../uti
 
 const data = new SlashCommandBuilder()
   .setName('uptime')
-  .setDescription('Show Sonic uptime and live system statistics');
+  .setDescription('Show Kaaju uptime and live system statistics');
 
 const EMOJI_FALLBACKS = {
   uptime: '⏱️',
@@ -65,11 +65,11 @@ function collectStats(client) {
 
 function buildUptimeCard(client) {
   const stats = collectStats(client);
-  const botName = client.user?.username || 'Sonic';
+  const botName = client.user?.username || 'Kaaju';
   const botTag = client.user?.tag || botName;
   const botId = client.user?.id || 'Unavailable';
 
-  return buildPaleCard(`${emoji('uptime', client)} Sonic Uptime`, [
+  return buildPaleCard(`${emoji('uptime', client)} Kaaju Uptime`, [
     [
       `**${botName} is online and operational.**`,
       'Here is the current live status of the bot.'
@@ -113,7 +113,7 @@ function buildSnapshotCard(client) {
   const mb = value => `${(value / 1024 / 1024).toFixed(2)} MB`;
   const capturedAt = Math.floor(Date.now() / 1000);
 
-  return buildPaleCard(`${emoji('info', client)} Sonic Runtime Snapshot`, [
+  return buildPaleCard(`${emoji('info', client)} Kaaju Runtime Snapshot`, [
     [
       '**Live process diagnostics**',
       `Snapshot captured <t:${capturedAt}:F> • <t:${capturedAt}:R>`
@@ -156,7 +156,7 @@ function buildSnapshotMenu(client, commandId) {
 
   return new ActionRowBuilder().addComponents(
     new StringSelectMenuBuilder()
-      .setCustomId(`sonic_uptime_snapshot:${commandId}`)
+      .setCustomId(`kaaju_uptime_snapshot:${commandId}`)
       .setPlaceholder('View Snapshot')
       .addOptions(option)
   );
@@ -167,7 +167,7 @@ module.exports = {
   run: async (client, interaction) => {
     try {
       await safeDeferReply(interaction);
-      const customId = `sonic_uptime_snapshot:${interaction.id}`;
+      const customId = `kaaju_uptime_snapshot:${interaction.id}`;
       const row = buildSnapshotMenu(client, interaction.id);
 
       const response = await interaction.editReply({
