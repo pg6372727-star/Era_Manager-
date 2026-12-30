@@ -4,6 +4,7 @@ const { buildVoiceSessionMismatch } = require('../utils/voiceSessionGuard');
 
 const PREFIX = '?';
 const PLAY_ALIASES = new Set(['p']);
+const KAAJU_WELCOME_IMAGE = 'https://cdn.discordapp.com/attachments/1580322592789635142/1587972189473480764/file_0000000010649208aa2f3865d99507c5.png?ex=6b36e1d9&is=6b359059&hm=08f7dba72201e1764b23282f2cfbeadacc445eabcc6bdcedc40207877070820b';
 
 function tokenize(input) {
     const tokens = [];
@@ -62,15 +63,15 @@ function buildOptions(command, tokens, message) {
         } else if (option.type === 5) {
             values.set(option.name, ['true', 'yes', 'on', '1'].includes(String(raw).toLowerCase()));
         } else if (option.type === 6) {
-            const id = String(raw).match(/\d{15,}/)?.[0];
+            const id = String(raw).match(/\\d{15,}/)?.[0];
             const user = id ? (message.client.users.cache.get(id) || message.mentions.users.get(id)) : null;
             if (user) values.set(option.name, user);
         } else if (option.type === 7) {
-            const id = String(raw).match(/\d{15,}/)?.[0];
+            const id = String(raw).match(/\\d{15,}/)?.[0];
             const channel = id ? message.guild.channels.cache.get(id) : null;
             if (channel) values.set(option.name, channel);
         } else if (option.type === 8) {
-            const id = String(raw).match(/\d{15,}/)?.[0];
+            const id = String(raw).match(/\\d{15,}/)?.[0];
             const role = id ? message.guild.roles.cache.get(id) : null;
             if (role) values.set(option.name, role);
         } else {
@@ -150,7 +151,7 @@ module.exports = async (client, message) => {
         if (!message?.guild || message.author?.bot || !message.content) return;
 
         let content = message.content.trim();
-        const mentionPrefix = new RegExp('^<@!?'+client.user.id+'>\\s*');
+        const mentionPrefix = new RegExp('^<@!?' + client.user.id + '>\\s*');
         let usedPrefix = false;
 
         if (mentionPrefix.test(content)) {
@@ -160,57 +161,46 @@ module.exports = async (client, message) => {
             if (!content) {
                 const {
                     ActionRowBuilder, ButtonBuilder, ButtonStyle,
-                    ContainerBuilder, MediaGalleryBuilder, AttachmentBuilder, MessageFlags
+                    ContainerBuilder, MediaGalleryBuilder, MessageFlags
                 } = require('discord.js');
-                const fs = require('fs');
-                const path = require('path');
                 const { getEmoji, getButtonEmoji } = require('../UI/emojis/emoji');
                 const config = require('../config');
 
                 const inviteLink = 'https://discord.com/oauth2/authorize?client_id=' + client.user.id + '&permissions=5953445332643776&scope=bot%20applications.commands';
                 const configuredSupport = String(config.SupportServer || '');
-                const supportLink = /^https?:\/\//i.test(configuredSupport) ? configuredSupport : 'https://discord.gg/aEdBBJcaFv';
+                const supportLink = /^https?:\\/\\//i.test(configuredSupport) ? configuredSupport : 'https://discord.gg/aEdBBJcaFv';
                 const icon = key => getEmoji(key, client) || '';
 
                 const container = new ContainerBuilder()
                     .addTextDisplayComponents(text => text.setContent('## ' + icon('music') + ' Welcome to Kaaju 💤'))
                     .addSeparatorComponents(separator => separator)
                     .addTextDisplayComponents(text => text.setContent(
-                        'Your music companion on Discord.\nHigh-quality music playback, smooth controls and a simple listening experience.'
-                    ));
-
-                const bannerPath = path.join(__dirname, '../banner.jpg');
-                const files = [];
-                if (fs.existsSync(bannerPath)) {
-                    files.push(new AttachmentBuilder(bannerPath, { name: 'kaaju-banner.jpg' }));
-                    container
-                        .addSeparatorComponents(separator => separator)
-                        .addMediaGalleryComponents(new MediaGalleryBuilder().addItems(item => item
-                            .setURL('attachment://kaaju-banner.jpg')
-                            .setDescription('Kaaju 💤 music bot banner')
-                        ));
-                }
-
-                container
+                        'Your music companion on Discord.\\nHigh-quality music playback, smooth controls and a simple listening experience.'
+                    ))
+                    .addSeparatorComponents(separator => separator)
+                    .addMediaGalleryComponents(new MediaGalleryBuilder().addItems(item => item
+                        .setURL(KAAJU_WELCOME_IMAGE)
+                        .setDescription('Kaaju 💤 welcome banner')
+                    ))
                     .addSeparatorComponents(separator => separator)
                     .addTextDisplayComponents(text => text.setContent(
-                        '### ' + icon('play') + ' Quick Start\n' +
-                        icon('play') + ' **Play Music:** /play\n' +
-                        icon('help') + ' **Browse Commands:** /help\n' +
-                        icon('tools') + ' **Fix Player:** /forcefix\n' +
+                        '### ' + icon('play') + ' Quick Start\\n' +
+                        icon('play') + ' **Play Music:** /play\\n' +
+                        icon('help') + ' **Browse Commands:** /help\\n' +
+                        icon('tools') + ' **Fix Player:** /forcefix\\n' +
                         icon('queue') + ' **View Queue:** /queue'
                     ))
                     .addSeparatorComponents(separator => separator)
                     .addTextDisplayComponents(text => text.setContent(
-                        '### ' + icon('music') + ' Why ! ꜱᴏɴɪᴄ 💤?\n' +
-                        icon('headphone') + ' High-quality music playback\n' +
-                        icon('playlist') + ' Queue and playlist management\n' +
-                        icon('settings') + ' Audio filters and playback controls\n' +
+                        '### ' + icon('music') + ' Why Kaaju 💤?\\n' +
+                        icon('headphone') + ' High-quality music playback\\n' +
+                        icon('playlist') + ' Queue and playlist management\\n' +
+                        icon('settings') + ' Audio filters and playback controls\\n' +
                         icon('uptime') + ' 24/7 playback support'
                     ));
 
                 const inviteButton = new ButtonBuilder()
-                    .setLabel('Invite ! ꜱᴏɴɪᴄ 💤')
+                    .setLabel('Invite Kaaju 💤')
                     .setStyle(ButtonStyle.Link)
                     .setURL(inviteLink);
                 const inviteEmoji = getButtonEmoji('link', client);
@@ -229,7 +219,6 @@ module.exports = async (client, message) => {
 
                 return message.reply({
                     components: [container],
-                    files,
                     flags: MessageFlags.IsComponentsV2,
                     allowedMentions: { repliedUser: false }
                 }).catch(error => {
