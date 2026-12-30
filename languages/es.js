@@ -154,7 +154,7 @@ module.exports = {
         },
         header: {
             title: "# Latencia del Bot",
-            botName: "**{botName}** - Bot de Música Prime",
+            botName: "**{botName}** - Bot de Música Kaaju 💤",
             subtitle: "Verifica el tiempo de respuesta y estado de conexión del bot"
         },
         metrics: {
@@ -182,7 +182,7 @@ module.exports = {
         },
         header: {
             title: "# Estadísticas del Bot",
-            botName: "**{botName}** - Bot de Música Prime",
+            botName: "**{botName}** - Bot de Música Kaaju 💤",
             developer: ""
         },
         botInfo: {
@@ -232,7 +232,7 @@ module.exports = {
         },
         header: {
             title: "# Soporte y Enlaces",
-            botName: "**{botName}** - Bot de Música Prime",
+            botName: "**{botName}** - Bot de Música Kaaju 💤",
             subtitle: "¡Obtén ayuda, reporta problemas o conéctate con nosotros!"
         },
         links: {
