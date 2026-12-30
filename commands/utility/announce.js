@@ -7,6 +7,7 @@ const {
     MediaGalleryBuilder
 } = require('discord.js');
 const { getEmoji } = require('../../UI/emojis/emoji');
+const config = require('../../config.js');
 
 const data = new SlashCommandBuilder()
     .setName('announce')
@@ -56,8 +57,18 @@ function buildAnnouncement(title, message, roleId = null, imageUrl = null) {
 
 module.exports = {
     data,
-    permissions: PermissionFlagsBits.ManageGuild,
+    ownerOnly: true,
+    permissions: '0',
     run: async (client, interaction) => {
+        const developerIds = (Array.isArray(config.ownerID) ? config.ownerID : [config.ownerID])
+            .filter(id => typeof id === 'string' && id.trim().length > 0);
+        if (!developerIds.includes(interaction.user.id)) {
+            return interaction.reply({
+                content: '🔒 This command is restricted to Kaaju 💤 developers.',
+                flags: MessageFlags.Ephemeral
+            });
+        }
+
         if (!interaction.inGuild()) {
             return interaction.reply({
                 content: 'This command can only be used in a server.',
