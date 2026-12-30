@@ -10,6 +10,13 @@ const { getEmoji } = require('../../UI/emojis/emoji');
 const { getAutoplaySettings } = require('../../sqlite');
 const requesters = new Map();
 
+// Avoid escaped-slash regex literals here; URL detection is simple and case-insensitive.
+const isHttpUrl = (value) => {
+    if (typeof value !== 'string') return false;
+    const normalized = value.toLowerCase();
+    return normalized.startsWith('http://') || normalized.startsWith('https://');
+};
+
 const data = new SlashCommandBuilder()
   .setName("play")
   .setDescription("Play a song from a name or link")
@@ -102,7 +109,7 @@ module.exports = {
             const sourcePrefixes = { youtube: 'ytsearch', youtubemusic: 'ytmsearch', soundcloud: 'scsearch', bandcamp: 'bcsearch', spotify: 'spsearch', applemusic: 'amsearch', deezer: 'dzsearch', tidal: 'tdsearch', qobuz: 'qbsearch', jiosaavn: 'jssearch', gaana: 'gaanasearch', amazonmusic: 'amzsearch', audiomack: 'admsearch', pandora: 'pdsearch' };
             const defaultSource = guildSettings?.defaultSource || 'youtube';
             const defaultPrefix = sourcePrefixes[defaultSource] || 'ytsearch';
-            const searchQuery = /^https?:\/\//i.test(query) || /^[a-z][a-z0-9_-]*:/i.test(query)
+            const searchQuery = isHttpUrl(query) || /^[a-z][a-z0-9_-]*:/i.test(query)
                 ? query
                 : `${defaultPrefix}:${query}`;
             const searchQueries = !/^https?:\/\//i.test(query) && !/^[a-z][a-z0-9_-]*:/i.test(query) && defaultSource === 'all'
@@ -374,7 +381,7 @@ module.exports = {
             const title = String(trackInfo.title || query).slice(0, 180).replace(/\[/g, '(').replace(/\]/g, ')');
             const trackUrl = trackInfo.uri;
             const author = String(trackInfo.author || 'Unknown Artist').slice(0, 180);
-            const thumbnail = /^https?:\/\//i.test(trackInfo.thumbnail || '')
+            const thumbnail = isHttpUrl(trackInfo.thumbnail || '')
                 ? trackInfo.thumbnail
                 : (trackInfo.identifier ? `https://img.youtube.com/vi/${trackInfo.identifier}/hqdefault.jpg` : null);
             const container = new (require('discord.js').ContainerBuilder)();
@@ -388,7 +395,7 @@ module.exports = {
                     `### Playlist Enqueued\nAdded playlist **${playlistLabel}** with **${addedCount}** tracks to the queue.\n\n• Requested by <@${interaction.user.id}>\n• Position \`#${firstPosition} - #${currentOffset + player.queue.length}\``
                 ));
             } else {
-                const linkedTitle = trackUrl && /^https?:\/\//i.test(trackUrl) ? `[${title}](${trackUrl})` : title;
+                const linkedTitle = trackUrl && isHttpUrl(trackUrl) ? `[${title}](${trackUrl})` : title;
                 const section = new (require('discord.js').SectionBuilder)()
                     .addTextDisplayComponents((textDisplay) => textDisplay.setContent(
                         `### Track Enqueued\nAdded **${linkedTitle}** by **${author}** to the queue.\n\n• Requested by <@${interaction.user.id}>\n• Duration \`${duration}\`\n• Position \`#${position}\``
