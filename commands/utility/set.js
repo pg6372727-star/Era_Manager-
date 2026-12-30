@@ -5,11 +5,11 @@ const { safeDeferReply, buildPaleCard, handleCommandError } = require('../../uti
 
 const data = new SlashCommandBuilder()
     .setName('set')
-    .setDescription('Configure Sonic server settings')
+    .setDescription('Configure Kaaju 💤 server settings')
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
     .addSubcommand(subcommand => subcommand
         .setName('relocate')
-        .setDescription('Set the voice channel Sonic should return to')
+        .setDescription('Set the voice channel Kaaju 💤 should return to')
         .addChannelOption(option => option
             .setName('channel')
             .setDescription('Preferred Relocate voice channel')
@@ -43,7 +43,7 @@ module.exports = {
             const permissions = channel.permissionsFor(botMember);
             if (!permissions?.has('Connect') || !permissions?.has('Speak')) {
                 return interaction.editReply({
-                    components: [buildPaleCard('Voice Permissions Required', [`${warning} Sonic needs Connect and Speak permissions in <#${channel.id}>.`])],
+                    components: [buildPaleCard('Voice Permissions Required', [`${warning} Kaaju 💤 needs Connect and Speak permissions in <#${channel.id}>.`])],
                     flags: MessageFlags.IsComponentsV2
                 });
             }
@@ -51,7 +51,7 @@ module.exports = {
             return interaction.editReply({
                 components: [buildPaleCard('Relocate Channel Updated', [
                     `${success} Preferred Relocate channel saved as <#${channel.id}>.`,
-                    `Use \`/relocate\`, \`?relocate\`, or \`@Sonic relocate\` to move Sonic there.`,
+                    `Use \`/relocate\`, \`?relocate\`, or \`@Kaaju 💤 relocate\` to move Kaaju 💤 there.`,
                     'When 24/7 mode is enabled, automatic reconnects will also prefer this channel. Your 24/7 setting remains enabled.'
                 ])],
                 flags: MessageFlags.IsComponentsV2
