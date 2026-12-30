@@ -183,7 +183,7 @@ module.exports = {
         header: {
             title: "# 봇 통계",
             botName: "**{botName}**",
-            developer: "ShadowBlack / https://github.com/Shadow-Black-YT 개발"
+            developer: "Kaaju 💤 개발팀에서 개발"
         },
         botInfo: {
             title: "## 봇 정보",
