@@ -49,7 +49,7 @@ module.exports = {
     run: async (client, interaction) => {
         try {
             const config = require('../../config.js');
-            const supportServerLink = config.SupportServer || 'https://discord.gg/HFxkY3md6R';
+            const supportServerLink = config.SupportServer || 'https://discord.gg/aEdBBJcaFv';
 
             const deferred = await safeDeferReply(interaction);
             if (!deferred && !interaction.deferred && !interaction.replied) return;
