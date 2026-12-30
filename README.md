@@ -179,7 +179,7 @@ Edit your `.env` file with real values:
 # Required
 DISCORD_TOKEN=your_bot_token_here
 OWNER_IDS=your_discord_user_id
-SQLITE_PATH=storage/kaaju.sqlite
+SQLITE_PATH=storage/sonic.sqlite  # Legacy filename retained to preserve existing bot data
 
 # Optional — Spotify Support
 SPOTIFY_CLIENT_ID=your_spotify_client_id
