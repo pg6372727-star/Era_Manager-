@@ -28,7 +28,7 @@ module.exports = {
                 if (alwaysOn) {
                     await ensure247Connection(client, interaction.guildId, { force: true });
                     const restoredCard = buildPaleCard('24/7 Voice Session Restored', [
-                        `${getEmoji('success', client) || '✅'} 24/7 mode is ON, so Sonic is reconnecting to <#${alwaysOn.twentyfoursevenChannelId}>.`
+                        `${getEmoji('success', client) || '✅'} 24/7 mode is ON, so Kaaju 💤 is reconnecting to <#${alwaysOn.twentyfoursevenChannelId}>.`
                     ]);
                     return interaction.editReply({ components: [restoredCard], flags: MessageFlags.IsComponentsV2 });
                 }
@@ -44,15 +44,15 @@ module.exports = {
             if (alwaysOn) {
                 await ensure247Connection(client, interaction.guildId, { force: true });
                 const card = buildPaleCard('24/7 Voice Session Preserved', [
-                    `${getEmoji('success', client) || '✅'} 24/7 mode is ON, so Sonic has rejoined <#${alwaysOn.twentyfoursevenChannelId}> instead of disconnecting.` ,
-                    'Use /247 OFF first if you want /leave to disconnect Sonic permanently.'
+                    `${getEmoji('success', client) || '✅'} 24/7 mode is ON, so Kaaju 💤 has rejoined <#${alwaysOn.twentyfoursevenChannelId}> instead of disconnecting.` ,
+                    'Use /247 OFF first if you want /leave to disconnect Kaaju 💤 permanently.'
                 ]);
                 return interaction.editReply({ components: [card], flags: MessageFlags.IsComponentsV2 });
             }
 
             await player.destroy();
             const card = buildPaleCard('Voice Channel Disconnected', [
-                `${getEmoji('success', client) || '✅'} The playback session has been concluded and Sonic has disconnected from the voice channel.`
+                `${getEmoji('success', client) || '✅'} The playback session has been concluded and Kaaju 💤 has disconnected from the voice channel.`
             ]);
             return interaction.editReply({ components: [card], flags: MessageFlags.IsComponentsV2 });
         } catch (error) {
