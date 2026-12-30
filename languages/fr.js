@@ -154,7 +154,7 @@ module.exports = {
         },
         header: {
             title: "# Latence du Bot",
-            botName: "**{botName}** - Bot Musical Prime",
+            botName: "**{botName}** - Bot musical Kaaju 💤",
             subtitle: "Vérifiez le temps de réponse et l'état de connexion du bot"
         },
         metrics: {
@@ -182,8 +182,8 @@ module.exports = {
         },
         header: {
             title: "# Statistiques du Bot",
-            botName: "**{botName}** - Bot Musical Prime",
-            developer: "Développé par ShadowBlack / https://github.com/Shadow-Black-YT"
+            botName: "**{botName}** - Bot musical Kaaju 💤",
+            developer: "Développé par l'équipe Kaaju 💤"
         },
         botInfo: {
             title: "## Informations du Bot",
@@ -232,7 +232,7 @@ module.exports = {
         },
         header: {
             title: "# Support et Liens",
-            botName: "**{botName}** - Bot Musical Prime",
+            botName: "**{botName}** - Bot musical Kaaju 💤",
             subtitle: "Obtenez de l'aide, signalez des problèmes ou connectez-vous avec nous !"
         },
         links: {
