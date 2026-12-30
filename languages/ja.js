@@ -154,7 +154,7 @@ module.exports = {
         },
         header: {
             title: "# ボットのレイテンシ",
-            botName: "**{botName}** - プライムミュージックボット",
+            botName: "**{botName}** - Kaaju 💤 ミュージックボット",
             subtitle: "ボットの応答時間と接続状態を確認"
         },
         metrics: {
@@ -182,8 +182,8 @@ module.exports = {
         },
         header: {
             title: "# ボット統計",
-            botName: "**{botName}** - プライムミュージックボット",
-            developer: "ShadowBlack / https://github.com/Shadow-Black-YT によって開発"
+            botName: "**{botName}** - Kaaju 💤 ミュージックボット",
+            developer: "Kaaju 💤 開発チームによって開発"
         },
         botInfo: {
             title: "## ボット情報",
@@ -232,7 +232,7 @@ module.exports = {
         },
         header: {
             title: "# サポートとリンク",
-            botName: "**{botName}** - プライムミュージックボット",
+            botName: "**{botName}** - Kaaju 💤 ミュージックボット",
             subtitle: "ヘルプを取得したり、問題を報告したり、私たちとつながりましょう！"
         },
         links: {
