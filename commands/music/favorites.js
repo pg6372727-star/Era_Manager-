@@ -27,12 +27,12 @@ module.exports = {
         return buildPaleCard(`Your Favorites • ${page + 1}/${pages}`, [entries.join('\n\n')]);
       };
       const row = new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId(`sonic_favorites_prev:${interaction.id}`).setStyle(ButtonStyle.Secondary).setEmoji(getButtonEmoji('back', client) || '⬅️').setDisabled(true),
-        new ButtonBuilder().setCustomId(`sonic_favorites_next:${interaction.id}`).setStyle(ButtonStyle.Secondary).setEmoji(getButtonEmoji('next', client) || '➡️').setDisabled(pages <= 1)
+        new ButtonBuilder().setCustomId(`kaaju_favorites_prev:${interaction.id}`).setStyle(ButtonStyle.Secondary).setEmoji(getButtonEmoji('back', client) || '⬅️').setDisabled(true),
+        new ButtonBuilder().setCustomId(`kaaju_favorites_next:${interaction.id}`).setStyle(ButtonStyle.Secondary).setEmoji(getButtonEmoji('next', client) || '➡️').setDisabled(pages <= 1)
       );
       const response = await interaction.editReply({ components: pages > 1 ? [makeCard(), row] : [makeCard()], flags: MessageFlags.IsComponentsV2, fetchReply: true });
       if (pages > 1) {
-        const collector = response.createMessageComponentCollector({ time: 90000, filter: i => i.user.id === interaction.user.id && i.customId.startsWith('sonic_favorites_') });
+        const collector = response.createMessageComponentCollector({ time: 90000, filter: i => i.user.id === interaction.user.id && i.customId.startsWith('kaaju_favorites_') });
         collector.on('collect', async i => {
           if (i.customId.includes('_next') && page < pages - 1) page++;
           else if (i.customId.includes('_prev') && page > 0) page--;
