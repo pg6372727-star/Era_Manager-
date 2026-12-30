@@ -2,7 +2,7 @@ const { hasPrefixAccess, getClaimAccess } = require('../sqlite');
 const { MessageFlags } = require('discord.js');
 const { buildVoiceSessionMismatch } = require('../utils/voiceSessionGuard');
 
-const PREFIX = '?';
+const PREFIX = '&';
 const PLAY_ALIASES = new Set(['p']);
 const KAAJU_WELCOME_IMAGE = 'https://cdn.discordapp.com/attachments/1580322592789635142/1587972189473480764/file_0000000010649208aa2f3865d99507c5.png?ex=6b36e1d9&is=6b359059&hm=08f7dba72201e1764b23282f2cfbeadacc445eabcc6bdcedc40207877070820b';
 
