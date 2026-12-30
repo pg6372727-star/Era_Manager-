@@ -35,7 +35,7 @@ module.exports = {
                     invite: "Invite Bot",
                     support: "Support Server",
                 },
-                footer: "Thank you for using ! ꜱᴏɴɪᴄ 💤!"
+                footer: "Thank you for using our bot!"
             };
 
             const botIcon = getEmoji('bot') || '🤖';
