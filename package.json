@@ -1,6 +1,6 @@
 {
-  "name": "sonic-music-bot",
-  "description": "! ꜱᴏɴɪᴄ 💤 — Discord music bot with Lavalink playback, interactive controls, playlists, and multi-language support",
+  "name": "kaaju-music-bot",
+  "description": "Kaaju 💤 — Discord music bot with Lavalink playback, interactive controls, playlists, and multi-language support",
   "main": "index.js",
   "dependencies": {
     "@napi-rs/canvas": "^0.1.83",
@@ -18,14 +18,14 @@
     "start": "node index.js",
     "dev": "node index.js"
   },
-  "author": "Sonic Contributors",
+  "author": "Kaaju Contributors",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/leksaa-ajja/Era_Manager-.git"
+    "url": "https://github.com/pg6372727-star/Era_Manager-.git"
   },
   "keywords": [
-    "sonic",
+    "kaaju",
     "discord-music-bot",
     "lavalink",
     "discord-js",
