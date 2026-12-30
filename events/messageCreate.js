@@ -169,11 +169,11 @@ module.exports = async (client, message) => {
 
                 const inviteLink = 'https://discord.com/oauth2/authorize?client_id=' + client.user.id + '&permissions=5953445332643776&scope=bot%20applications.commands';
                 const configuredSupport = String(config.SupportServer || '');
-                const supportLink = /^https?:\/\//i.test(configuredSupport) ? configuredSupport : 'https://discord.gg/HFxkY3md6R';
+                const supportLink = /^https?:\/\//i.test(configuredSupport) ? configuredSupport : 'https://discord.gg/aEdBBJcaFv';
                 const icon = key => getEmoji(key, client) || '';
 
                 const container = new ContainerBuilder()
-                    .addTextDisplayComponents(text => text.setContent('## ' + icon('music') + ' Welcome to ! ꜱᴏɴɪᴄ 💤'))
+                    .addTextDisplayComponents(text => text.setContent('## ' + icon('music') + ' Welcome to Kaaju 💤'))
                     .addSeparatorComponents(separator => separator)
                     .addTextDisplayComponents(text => text.setContent(
                         'Your music companion on Discord.\nHigh-quality music playback, smooth controls and a simple listening experience.'
@@ -182,12 +182,12 @@ module.exports = async (client, message) => {
                 const bannerPath = path.join(__dirname, '../banner.jpg');
                 const files = [];
                 if (fs.existsSync(bannerPath)) {
-                    files.push(new AttachmentBuilder(bannerPath, { name: 'era-banner.jpg' }));
+                    files.push(new AttachmentBuilder(bannerPath, { name: 'kaaju-banner.jpg' }));
                     container
                         .addSeparatorComponents(separator => separator)
                         .addMediaGalleryComponents(new MediaGalleryBuilder().addItems(item => item
-                            .setURL('attachment://era-banner.jpg')
-                            .setDescription('! ꜱᴏɴɪᴄ 💤 music bot banner')
+                            .setURL('attachment://kaaju-banner.jpg')
+                            .setDescription('Kaaju 💤 music bot banner')
                         ));
                 }
 
