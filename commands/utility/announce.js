@@ -3,7 +3,8 @@ const {
     ChannelType,
     PermissionFlagsBits,
     MessageFlags,
-    ContainerBuilder
+    ContainerBuilder,
+    MediaGalleryBuilder
 } = require('discord.js');
 const { getEmoji } = require('../../UI/emojis/emoji');
 
@@ -29,16 +30,25 @@ const data = new SlashCommandBuilder()
     .addRoleOption(option => option
         .setName('ping')
         .setDescription('Optional role to mention')
+        .setRequired(false))
+    .addStringOption(option => option
+        .setName('image')
+        .setDescription('Optional HTTPS image URL to display')
+        .setMaxLength(1000)
         .setRequired(false));
 
-function buildAnnouncement(title, message, roleId = null) {
+function buildAnnouncement(title, message, roleId = null, imageUrl = null) {
     const icon = getEmoji('announcement') || getEmoji('info') || '📢';
     const container = new ContainerBuilder();
     if (roleId) container.addTextDisplayComponents(text => text.setContent(`<@&${roleId}>`));
     container
         .addTextDisplayComponents(text => text.setContent(`## ${icon} ${title}`))
         .addSeparatorComponents(separator => separator)
-        .addTextDisplayComponents(text => text.setContent(message))
+        .addTextDisplayComponents(text => text.setContent(message));
+    if (imageUrl) {
+        container.addMediaGalleryComponents(new MediaGalleryBuilder().addItems(item => item.setURL(imageUrl)));
+    }
+    container
         .addSeparatorComponents(separator => separator)
         .addTextDisplayComponents(text => text.setContent('*Kaaju 💤 • Official Announcement*'));
     return container;
@@ -59,12 +69,25 @@ module.exports = {
         const title = interaction.options.getString('title', true).trim();
         const message = interaction.options.getString('message', true).trim();
         const role = interaction.options.getRole('ping');
+        const imageUrl = interaction.options.getString('image');
 
         if (!title || !message) {
             return interaction.reply({
                 content: 'Please provide both an announcement title and message.',
                 flags: MessageFlags.Ephemeral
             });
+        }
+
+        if (imageUrl) {
+            try {
+                const parsed = new URL(imageUrl);
+                if (parsed.protocol !== 'https:' || !parsed.hostname || parsed.username || parsed.password) throw new Error('Invalid image URL');
+            } catch {
+                return interaction.reply({
+                    content: 'Please provide a valid HTTPS image URL.',
+                    flags: MessageFlags.Ephemeral
+                });
+            }
         }
 
         const botMember = interaction.guild.members.me ||
@@ -87,7 +110,7 @@ module.exports = {
             });
         }
 
-        const announcement = buildAnnouncement(title, message, role?.id || null);
+        const announcement = buildAnnouncement(title, message, role?.id || null, imageUrl || null);
         const payload = {
             components: [announcement],
             flags: MessageFlags.IsComponentsV2,
