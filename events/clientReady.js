@@ -3,7 +3,6 @@ const { ActivityType } = require("discord.js");
 const colors = require('../UI/colors/colors');
 const { getLangSync } = require('../utils/languageLoader.js');
 const StatusManager = require('../utils/statusManager.js');
-const publishAccessPanel = require('../utils/accessPanel.js');
 
 module.exports = async (client) => {
     try {
@@ -66,6 +65,5 @@ module.exports = async (client) => {
     await client.statusManager.setDefaultStatus();
 
     client.errorLog = config.errorLog;
-    await publishAccessPanel(client).catch(error => console.error('[ ACCESS PANEL ] Publish failed:', error));
 };
 
