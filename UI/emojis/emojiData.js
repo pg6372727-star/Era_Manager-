@@ -3,7 +3,7 @@ const path = require('path');
 
 const LOCAL_EMOJI_PATH = path.join(__dirname, '../../icoms');
 
-// Discord emoji IDs (working from nystic.shadow server) + Local file fallbacks
+// Kaaju application emoji IDs + Local file fallbacks
 const REDWHITE_CUSTOMS = Object.freeze({
     home: { name: "shome", id: "1496071469850165318", localFile: "shome.png" },
     help: { name: "sinfo", id: "1496071473767518349", localFile: "sinfo.png" },
