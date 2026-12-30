@@ -4,7 +4,7 @@ const { DatabaseSync } = require('node:sqlite');
 
 // SQLite is local, persistent storage. Override SQLITE_PATH if the host uses
 // a dedicated persistent-volume mount.
-const configuredPath = process.env.SQLITE_PATH || path.join(__dirname, 'storage', 'kaaju.sqlite');
+const configuredPath = process.env.SQLITE_PATH || path.join(__dirname, 'storage', 'sonic.sqlite');
 const databasePath = path.isAbsolute(configuredPath) ? configuredPath : path.join(__dirname, configuredPath);
 fs.mkdirSync(path.dirname(databasePath), { recursive: true });
 
@@ -20,19 +20,6 @@ database.exec(`
     PRIMARY KEY (collection, document_id)
   );
   CREATE INDEX IF NOT EXISTS idx_documents_collection ON documents(collection);
-  CREATE TABLE IF NOT EXISTS user_access (
-    user_id TEXT NOT NULL,
-    access_type TEXT NOT NULL CHECK (access_type IN ('no_prefix', 'special')),
-    expires_at INTEGER NOT NULL,
-    granted_at INTEGER NOT NULL,
-    PRIMARY KEY (user_id, access_type)
-  );
-  CREATE INDEX IF NOT EXISTS idx_user_access_expiry ON user_access(expires_at);
-  CREATE TABLE IF NOT EXISTS access_panel (
-    panel_key TEXT PRIMARY KEY,
-    channel_id TEXT NOT NULL,
-    message_id TEXT NOT NULL
-  );
 `);
 
 // Remove persisted records from the retired music control-panel setup.
