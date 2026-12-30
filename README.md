@@ -156,7 +156,7 @@
 ```bash
 # Clone the repository
 git clone https://github.com/pg6372727-star/Era_Manager-.git
-cd Kaaju-Music
+cd Era_Manager-
 
 # Install all dependencies
 npm install
@@ -296,7 +296,7 @@ applicationEmojis: {
 ## 🏗️ Project Architecture
 
 ```
-Kaaju-Music/
+Era_Manager-/
 │
 ├── 📄 bot.js                         # Client initialization & event wiring
 ├── 📄 config.js                      # Environment-based configuration (safe to commit)
