@@ -18,7 +18,7 @@ module.exports = {
   activityName: process.env.ACTIVITY_NAME || "Kaaju 💤 | Music",
   activityType: process.env.ACTIVITY_TYPE || "WATCHING",
   activityStatus: process.env.ACTIVITY_STATUS || "idle",
-  SupportServer: process.env.SUPPORT_SERVER || "",
+  SupportServer: "https://discord.gg/aEdBBJcaFv",
   embedTimeout: parseInt(process.env.EMBED_TIMEOUT) || 5,
   showProgressBar: process.env.SHOW_PROGRESS_BAR !== "false",
   showVisualizer: process.env.SHOW_VISUALIZER !== "false",
