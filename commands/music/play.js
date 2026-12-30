@@ -102,10 +102,10 @@ module.exports = {
             const sourcePrefixes = { youtube: 'ytsearch', youtubemusic: 'ytmsearch', soundcloud: 'scsearch', bandcamp: 'bcsearch', spotify: 'spsearch', applemusic: 'amsearch', deezer: 'dzsearch', tidal: 'tdsearch', qobuz: 'qbsearch', jiosaavn: 'jssearch', gaana: 'gaanasearch', amazonmusic: 'amzsearch', audiomack: 'admsearch', pandora: 'pdsearch' };
             const defaultSource = guildSettings?.defaultSource || 'youtube';
             const defaultPrefix = sourcePrefixes[defaultSource] || 'ytsearch';
-            const searchQuery = /^https?:\\/\\//i.test(query) || /^[a-z][a-z0-9_-]*:/i.test(query)
+            const searchQuery = /^https?:\/\//i.test(query) || /^[a-z][a-z0-9_-]*:/i.test(query)
                 ? query
                 : `${defaultPrefix}:${query}`;
-            const searchQueries = !/^https?:\\/\\//i.test(query) && !/^[a-z][a-z0-9_-]*:/i.test(query) && defaultSource === 'all'
+            const searchQueries = !/^https?:\/\//i.test(query) && !/^[a-z][a-z0-9_-]*:/i.test(query) && defaultSource === 'all'
                 ? Object.values(sourcePrefixes).map(prefix => `${prefix}:${query}`)
                 : [searchQuery];
 
