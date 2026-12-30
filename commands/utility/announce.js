@@ -31,9 +31,11 @@ const data = new SlashCommandBuilder()
         .setDescription('Optional role to mention')
         .setRequired(false));
 
-function buildAnnouncement(title, message) {
+function buildAnnouncement(title, message, roleId = null) {
     const icon = getEmoji('announcement') || getEmoji('info') || '📢';
-    const container = new ContainerBuilder()
+    const container = new ContainerBuilder();
+    if (roleId) container.addTextDisplayComponents(text => text.setContent(`<@&${roleId}>`));
+    container
         .addTextDisplayComponents(text => text.setContent(`## ${icon} ${title}`))
         .addSeparatorComponents(separator => separator)
         .addTextDisplayComponents(text => text.setContent(message))
@@ -85,7 +87,7 @@ module.exports = {
             });
         }
 
-        const announcement = buildAnnouncement(title, message);
+        const announcement = buildAnnouncement(title, message, role?.id || null);
         const payload = {
             components: [announcement],
             flags: MessageFlags.IsComponentsV2,
@@ -95,7 +97,6 @@ module.exports = {
         };
 
         try {
-            if (role) payload.content = `<@&${role.id}>`;
             const posted = await channel.send(payload);
             const success = getEmoji('success') || '✅';
             return interaction.reply({
