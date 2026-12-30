@@ -4,7 +4,7 @@ const { safeDeferReply, stripLeadingIcons } = require('../../utils/responseHandl
 
 const data = new SlashCommandBuilder()
     .setName('support')
-    .setDescription('Get the Sonic support server link');
+    .setDescription('Get the Kaaju support server link');
 
 function createSupportButton(url) {
     const button = new ButtonBuilder()
@@ -29,12 +29,12 @@ function buildSupportCard(client, supportServerLink) {
         .addSeparatorComponents(separator => separator)
         .addTextDisplayComponents(text =>
             text.setContent(
-                `**Need help with Sonic 💤?**\n\nJoin our official support server for setup help, bug reports, feature requests, and direct assistance from the team.\n\nGet help, report issues, and stay updated with Sonic 💤.`
+                `**Need help with Kaaju 💤?**\n\nJoin our official support server for setup help, bug reports, feature requests, and direct assistance from the team.\n\nGet help, report issues, and stay updated with Kaaju 💤.`
             )
         )
         .addSeparatorComponents(separator => separator)
         .addTextDisplayComponents(text =>
-            text.setContent(`${infoEmoji} **Sonic 💤**`)
+            text.setContent(`${infoEmoji} **Kaaju 💤**`)
         )
         .addSeparatorComponents(separator => separator)
         .addActionRowComponents(
