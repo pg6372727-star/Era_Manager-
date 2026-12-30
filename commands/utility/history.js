@@ -66,7 +66,7 @@ module.exports = {
 
             const footerContainer = buildPaleCard(
                 `${getEmoji('info')} ${client.user.username}`,
-                [`Music Bot for Discord`]
+                [`Kaaju 💤 Music Bot for Discord`]
             );
 
             const components = [historyContainer, footerContainer];
