@@ -43,7 +43,7 @@
   <a href="https://github.com/pg6372727-star">
     <img src="https://img.shields.io/badge/GitHub-pg6372727-star-181717?style=flat-square&logo=github" alt="pg6372727-star" />
   </a>
-  <img src="https://komarev.com/ghpvc/?username=pg6372727-star&repo=Kaaju-Music&label=Repository+Views&color=e11d2e&style=flat-square" alt="Views" />
+  <img src="https://komarev.com/ghpvc/?username=pg6372727-star&repo=Era_Manager-&label=Repository+Views&color=e11d2e&style=flat-square" alt="Views" />
   <img src="https://img.shields.io/github/stars/pg6372727-star/Era_Manager-?color=e11d2e&style=flat-square&logo=github" alt="Stars" />
   <img src="https://img.shields.io/github/forks/pg6372727-star/Era_Manager-?color=e11d2e&style=flat-square&logo=github" alt="Forks" />
   <img src="https://img.shields.io/github/languages/top/pg6372727-star/Era_Manager-?color=f0db4f&style=flat-square" alt="JavaScript" />
