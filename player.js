@@ -484,7 +484,7 @@ async function initializePlayer(client) {
         }
 
         try {
-            // Sonic intentionally uses the command's Track Enqueued confirmation only.
+            // Kaaju intentionally uses the command's Track Enqueued confirmation only.
             // Remove any older Now Playing control card and do not publish another panel.
             await cleanupPreviousTrackMessages(channel, guildId);
             nowPlayingMessages.delete(guildId);
