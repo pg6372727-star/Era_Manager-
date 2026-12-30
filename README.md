@@ -1,6 +1,6 @@
 <!--
   ╔══════════════════════════════════════════════════════════════════════════╗
-  ║                    🎵  R I N A   M U S I C   B O T  🎵                  ║
+  ║                    🎵  K A A J U   M U S I C   B O T  🎵                  ║
   ║     Advanced Discord Music Bot — Lavalink • Custom Emojis • Auto-Sync   ║
   ╚══════════════════════════════════════════════════════════════════════════╝
 -->
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pg6372727-star/Kaaju-Music/blob/main/LICENSE">
+  <a href="https://github.com/pg6372727-star/Era_Manager-/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-e11d2e?style=for-the-badge&logo=github&logoColor=white" alt="MIT License" />
   </a>
   <a href="#">
@@ -34,19 +34,19 @@
   <a href="#">
     <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Active" />
   </a>
-  <a href="#">
-    <img src="https://img.shields.io/badge/Discord_Server-Coming_Soon-blueviolet?style=for-the-badge" alt="Coming Soon" />
+  <a href="https://discord.gg/aEdBBJcaFv">
+    <img src="https://img.shields.io/badge/Discord_Server-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Kaaju Support Server" />
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/pg6372727-star">
-    <img src="https://img.shields.io/badge/GitHub-Shadow--Black--YT-181717?style=flat-square&logo=github" alt="pg6372727-star" />
+    <img src="https://img.shields.io/badge/GitHub-pg6372727-star-181717?style=flat-square&logo=github" alt="pg6372727-star" />
   </a>
   <img src="https://komarev.com/ghpvc/?username=pg6372727-star&repo=Kaaju-Music&label=Repository+Views&color=e11d2e&style=flat-square" alt="Views" />
-  <img src="https://img.shields.io/github/stars/pg6372727-star/Kaaju-Music?color=e11d2e&style=flat-square&logo=github" alt="Stars" />
-  <img src="https://img.shields.io/github/forks/pg6372727-star/Kaaju-Music?color=e11d2e&style=flat-square&logo=github" alt="Forks" />
-  <img src="https://img.shields.io/github/languages/top/pg6372727-star/Kaaju-Music?color=f0db4f&style=flat-square" alt="JavaScript" />
+  <img src="https://img.shields.io/github/stars/pg6372727-star/Era_Manager-?color=e11d2e&style=flat-square&logo=github" alt="Stars" />
+  <img src="https://img.shields.io/github/forks/pg6372727-star/Era_Manager-?color=e11d2e&style=flat-square&logo=github" alt="Forks" />
+  <img src="https://img.shields.io/github/languages/top/pg6372727-star/Era_Manager-?color=f0db4f&style=flat-square" alt="JavaScript" />
 </p>
 
 <br />
@@ -155,7 +155,7 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/pg6372727-star/Kaaju-Music.git
+git clone https://github.com/pg6372727-star/Era_Manager-.git
 cd Kaaju-Music
 
 # Install all dependencies
@@ -434,8 +434,8 @@ No warranty. Use at your own risk.
 ## ⭐ Star History
 
 <p align="center">
-  <a href="https://star-history.com/#pg6372727-star/Kaaju-Music&Date">
-    <img src="https://api.star-history.com/svg?repos=pg6372727-star/Kaaju-Music&type=Date" alt="Star History Chart" width="600" />
+  <a href="https://star-history.com/#pg6372727-star/Era_Manager-&Date">
+    <img src="https://api.star-history.com/svg?repos=pg6372727-star/Era_Manager-&type=Date" alt="Star History Chart" width="600" />
   </a>
 </p>
 
@@ -445,15 +445,15 @@ No warranty. Use at your own risk.
 
 <p align="center">
   <a href="https://github.com/pg6372727-star">
-    <img src="https://img.shields.io/badge/GitHub-Shadow--Black--YT-181717?style=for-the-badge&logo=github" alt="GitHub" />
+    <img src="https://img.shields.io/badge/GitHub-pg6372727-star-181717?style=for-the-badge&logo=github" alt="GitHub" />
   </a>
   &nbsp;
   <a href="https://youtu.be/53bqzhFhgr4">
     <img src="https://img.shields.io/badge/YouTube-Setup_Tutorial-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube Tutorial" />
   </a>
   &nbsp;
-  <a href="#">
-    <img src="https://img.shields.io/badge/Discord_Server-Coming_Soon-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Coming Soon" />
+  <a href="https://discord.gg/aEdBBJcaFv">
+    <img src="https://img.shields.io/badge/Discord_Server-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Kaaju Support Server" />
   </a>
 </p>
 
