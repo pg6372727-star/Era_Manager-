@@ -1,21 +1,19 @@
-MIT License
+Copyright © 2026 Sonic Development.
+All Rights Reserved.
 
-Copyright (c) 2026 Kaaju Contributors
+Kaaju 💤 is an independently developed project.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+The original source code and creative assets in this repository are
+proprietary to Sonic Development, except for third-party materials
+identified as being subject to separate licenses.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+No permission or license is granted to any person to copy, reproduce,
+modify, publish, distribute, sublicense, sell, or otherwise use the
+proprietary portions of this repository without prior written permission
+from Sonic Development, except where such use is permitted by applicable law.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Third-party libraries, dependencies, and other separately identified
+materials remain subject to their respective licenses.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, TO THE EXTENT PERMITTED BY APPLICABLE LAW.
