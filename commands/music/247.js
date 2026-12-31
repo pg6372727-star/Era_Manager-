@@ -20,6 +20,7 @@ function build247Card(title, body) {
 
 module.exports = {
     data,
+    permissions: '0',
     run: async (client, interaction) => {
         try {
             // Slash replies are private like the reference screenshot. The prefix
