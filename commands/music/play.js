@@ -17,6 +17,24 @@ const isHttpUrl = (value) => {
     return normalized.startsWith('http://') || normalized.startsWith('https://');
 };
 
+const hasUriScheme = (value) => {
+    if (typeof value !== 'string') return false;
+    const colonIndex = value.indexOf(':');
+    if (colonIndex <= 0) return false;
+    const scheme = value.slice(0, colonIndex);
+    const first = scheme.charCodeAt(0);
+    if (!((first >= 65 && first <= 90) || (first >= 97 && first <= 122))) return false;
+    for (let i = 1; i < scheme.length; i++) {
+        const code = scheme.charCodeAt(i);
+        const valid = (code >= 65 && code <= 90) ||
+            (code >= 97 && code <= 122) ||
+            (code >= 48 && code <= 57) ||
+            code === 43 || code === 45 || code === 46;
+        if (!valid) return false;
+    }
+    return true;
+};
+
 const data = new SlashCommandBuilder()
   .setName("play")
   .setDescription("Play a song from a name or link")
@@ -109,10 +127,10 @@ module.exports = {
             const sourcePrefixes = { youtube: 'ytsearch', youtubemusic: 'ytmsearch', soundcloud: 'scsearch', bandcamp: 'bcsearch', spotify: 'spsearch', applemusic: 'amsearch', deezer: 'dzsearch', tidal: 'tdsearch', qobuz: 'qbsearch', jiosaavn: 'jssearch', gaana: 'gaanasearch', amazonmusic: 'amzsearch', audiomack: 'admsearch', pandora: 'pdsearch' };
             const defaultSource = guildSettings?.defaultSource || 'youtube';
             const defaultPrefix = sourcePrefixes[defaultSource] || 'ytsearch';
-            const searchQuery = isHttpUrl(query) || /^[a-z][a-z0-9_-]*:/i.test(query)
+            const searchQuery = isHttpUrl(query) || hasUriScheme(query)
                 ? query
                 : `${defaultPrefix}:${query}`;
-            const searchQueries = !isHttpUrl(query) && !/^[a-z][a-z0-9_-]*:/i.test(query) && defaultSource === 'all'
+            const searchQueries = !isHttpUrl(query) && !hasUriScheme(query) && defaultSource === 'all'
                 ? Object.values(sourcePrefixes).map(prefix => `${prefix}:${query}`)
                 : [searchQuery];
 
