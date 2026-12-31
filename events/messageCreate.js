@@ -243,8 +243,10 @@ module.exports = async (client, message) => {
             const owners = Array.isArray(client.config.ownerID) ? client.config.ownerID : [];
             if (!owners.includes(message.author.id)) return;
         } else {
-            const requiredPermissions = command.permissions || '0x0000000000000800';
-            if (!message.member?.permissions?.has(requiredPermissions)) {
+            const requiredPermissions = command.permissions ?? '0x0000000000000800';
+            // A command may explicitly use '0' to indicate that no member
+            // permission is required. Do not pass that sentinel to PermissionsBitField.has().
+            if (requiredPermissions !== '0' && !message.member?.permissions?.has(requiredPermissions)) {
                 return message.reply('You do not have permission to use this command.').catch(() => {});
             }
         }
