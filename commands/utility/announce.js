@@ -40,18 +40,28 @@ const data = new SlashCommandBuilder()
 
 function buildAnnouncement(title, message, roleId = null, imageUrl = null) {
     const icon = getEmoji('announcement') || getEmoji('info') || '📢';
-    const container = new ContainerBuilder().setAccentColor(0x3498DB);
-    if (roleId) container.addTextDisplayComponents(text => text.setContent(`<@&${roleId}>`));
+    const container = new ContainerBuilder().setAccentColor(0x102A56);
+
+    if (roleId) {
+        container.addTextDisplayComponents(text => text.setContent(`<@&${roleId}>`));
+        container.addSeparatorComponents(separator => separator);
+    }
+
     container
-        .addTextDisplayComponents(text => text.setContent(`## ${icon} ${title}`))
+        .addTextDisplayComponents(text => text.setContent(`# ${icon} ${title}`))
         .addSeparatorComponents(separator => separator)
         .addTextDisplayComponents(text => text.setContent(message));
+
     if (imageUrl) {
-        container.addMediaGalleryComponents(new MediaGalleryBuilder().addItems(item => item.setURL(imageUrl)));
+        container.addMediaGalleryComponents(
+            new MediaGalleryBuilder().addItems(item => item.setURL(imageUrl))
+        );
     }
+
     container
         .addSeparatorComponents(separator => separator)
-        .addTextDisplayComponents(text => text.setContent('*Kaaju 💤 • Official Announcement*'));
+        .addTextDisplayComponents(text => text.setContent('**KAAJU 💤**  •  Official Announcement'));
+
     return container;
 }
 
@@ -92,7 +102,9 @@ module.exports = {
         if (imageUrl) {
             try {
                 const parsed = new URL(imageUrl);
-                if (parsed.protocol !== 'https:' || !parsed.hostname || parsed.username || parsed.password) throw new Error('Invalid image URL');
+                if (parsed.protocol !== 'https:' || !parsed.hostname || parsed.username || parsed.password) {
+                    throw new Error('Invalid image URL');
+                }
             } catch {
                 return interaction.reply({
                     content: 'Please provide a valid HTTPS image URL.',
