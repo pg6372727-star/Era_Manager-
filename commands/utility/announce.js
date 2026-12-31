@@ -40,7 +40,7 @@ const data = new SlashCommandBuilder()
 
 function buildAnnouncement(title, message, roleId = null, imageUrl = null) {
     const icon = getEmoji('announcement') || getEmoji('info') || '📢';
-    const container = new ContainerBuilder();
+    const container = new ContainerBuilder().setAccentColor(0x3498DB);
     if (roleId) container.addTextDisplayComponents(text => text.setContent(`<@&${roleId}>`));
     container
         .addTextDisplayComponents(text => text.setContent(`## ${icon} ${title}`))
