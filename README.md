@@ -34,7 +34,7 @@
   <a href="#">
     <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Active" />
   </a>
-  <a href="https://discord.gg/aEdBBJcaFv">
+  <a href="https://discord.gg/CwYmAX5XEy">
     <img src="https://img.shields.io/badge/Discord_Server-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Kaaju Support Server" />
   </a>
 </p>
@@ -452,7 +452,7 @@ No warranty. Use at your own risk.
     <img src="https://img.shields.io/badge/YouTube-Setup_Tutorial-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube Tutorial" />
   </a>
   &nbsp;
-  <a href="https://discord.gg/aEdBBJcaFv">
+  <a href="https://discord.gg/CwYmAX5XEy">
     <img src="https://img.shields.io/badge/Discord_Server-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Kaaju Support Server" />
   </a>
 </p>
