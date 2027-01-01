@@ -34,13 +34,10 @@ if (config.applicationEmojis?.enabled !== false) {
 
 process.on('unhandledRejection', (error) => {
     const lang = getLangSync();
-    
-    // Ignore "Queue is empty" errors from Riffy autoplay
     if (error && error.message && error.message.includes('Queue is empty')) {
         console.warn(`${colors.cyan}[ LAVALINK ]${colors.reset} ${colors.yellow}Autoplay attempted with empty queue - ignoring${colors.reset}`);
         return;
     }
-    
     if (error && error.message && (
         error.message.includes('Cannot read properties of null') ||
         error.message.includes('track.info') ||
@@ -48,27 +45,22 @@ process.on('unhandledRejection', (error) => {
         error.message.includes('player.restart is not a function') ||
         error.message.includes('restart is not a function')
     )) {
-   
         if (error.message.includes('player.restart') || error.message.includes('restart is not a function')) {
             console.warn(`${colors.cyan}[ LAVALINK ]${colors.reset} ${colors.yellow}Ignoring Riffy reconnect bug: ${error.message}${colors.reset}`);
         }
         return;
     }
-    
-    // timeout errors
     if (error && (error.cause || error.message)) {
         const cause = error.cause || {};
         const errorMsg = error.message || '';
-        
-        if (cause.code === 'UND_ERR_CONNECT_TIMEOUT' || 
-            errorMsg.includes('Connect Timeout') || 
+        if (cause.code === 'UND_ERR_CONNECT_TIMEOUT' ||
+            errorMsg.includes('Connect Timeout') ||
             errorMsg.includes('fetch failed') ||
             errorMsg.includes('ConnectTimeoutError')) {
             console.warn(`${colors.cyan}[ LAVALINK ]${colors.reset} ${colors.yellow}Connection timeout to Lavalink node - will retry automatically${colors.reset}`);
-            return; 
+            return;
         }
     }
-    
     console.error(lang.console?.bot?.unhandledRejection || 'Unhandled Rejection:', error);
 });
 
@@ -92,9 +84,6 @@ initializePlayer(client).catch(error => {
 
 client.on("clientReady", async () => {
     const lang = getLangSync();
-
-    // Saved 24/7 sessions are restored after Riffy is initialized below.
-    // Keep the requested idle Watching status; never switch to Listening.
     client.user.setPresence({
         status: "idle",
         activities: [{ name: "Kaaju 💤 | Music", type: ActivityType.Watching }]
@@ -102,16 +91,10 @@ client.on("clientReady", async () => {
     console.log(`${colors.cyan}[ SYSTEM ]${colors.reset} ${colors.green}${lang.console?.bot?.clientLogged?.replace('{tag}', client.user.tag) || `Client logged as ${client.user.tag}`}${colors.reset}`);
     console.log(`${colors.cyan}[ VERSION ]${colors.reset} ${colors.green}Kaaju 💤${colors.reset}`);
     console.log(`${colors.cyan}[ MUSIC ]${colors.reset} ${colors.green}${lang.console?.bot?.musicSystemReady || 'Riffy Music System Ready 🎵'}${colors.reset}`);
-   
-    // Set global client reference for emoji system
     setClient(client);
-    
-    // Show auto-detected emoji info
     const { getAllAvailableEmojis } = require('./UI/emojis/emoji.js');
     const emojiInfo = getAllAvailableEmojis();
     console.log(`${colors.cyan}[ EMOJI ]${colors.reset} ${colors.yellow}Auto-detected ${emojiInfo.fromKeyMapping.length} emoji mappings${colors.reset}`);
-    
-    // Sync Application Emojis
     if (client.emojiManager) {
         try {
             await client.emojiManager.syncApplicationEmojis();
@@ -123,14 +106,11 @@ client.on("clientReady", async () => {
     const nodeManager = getLavalinkManager();
     if (nodeManager) {
         nodeManager.init(client.user.id);
-        
         setTimeout(() => {
             const status = nodeManager.getNodeStatus();
             const availableCount = nodeManager.getNodeCount();
             const totalCount = nodeManager.getTotalNodeCount();
-            
             console.log(`${colors.cyan}[ LAVALINK ]${colors.reset} ${colors.green}${lang.console?.bot?.nodeManagerStatus?.replace('{available}', availableCount).replace('{total}', totalCount) || `Node Manager: ${availableCount}/${totalCount} nodes available`}${colors.reset}`);
-            
             if (status.nodes.length > 0) {
                 console.log(`${colors.cyan}[ LAVALINK ]${colors.reset} ${lang.console?.bot?.nodeStatus || 'Node Status:'}`);
                 for (const node of status.nodes) {
@@ -143,11 +123,9 @@ client.on("clientReady", async () => {
             }
         }, 3000);
     } else if (client.riffy) {
-    client.riffy.init(client.user.id);
+        client.riffy.init(client.user.id);
     }
 
-    // Restore saved 24/7 sessions only after at least one Lavalink node is
-    // actually connected. Riffy can initialize before the remote node is ready.
     const restoreSaved247Sessions = async () => {
         try {
             const { restore247Connections } = require('./utils/247Voice');
@@ -181,7 +159,6 @@ client.on("clientReady", async () => {
             restoreTimer.unref?.();
         }
     } else if (client.riffy) {
-        // Fallback for deployments without the custom node manager.
         await restoreSaved247Sessions();
     }
 });
@@ -191,52 +168,40 @@ fs.readdir("./events", (_err, files) => {
   files.forEach((file) => {
     if (!file.endsWith(".js")) return;
     const event = require(`./events/${file}`);
-    let eventName = file.split(".")[0]; 
+    let eventName = file.split(".")[0];
     client.on(eventName, event.bind(null, client));
     delete require.cache[require.resolve(`./events/${file}`)];
   });
 });
 
-
-
 client.commands = new Map();
 client.commandsArray = [];
-
 
 const loadCommands = () => {
   const loadCommandsFromDir = (dir, category = '') => {
     const items = fs.readdirSync(dir, { withFileTypes: true });
-    
     for (const item of items) {
       const fullPath = path.join(dir, item.name);
-      
       if (item.isDirectory()) {
-    
         loadCommandsFromDir(fullPath, item.name);
       } else if (item.isFile() && item.name.endsWith('.js')) {
         try {
-       
           const absolutePath = path.resolve(fullPath);
           const command = require(absolutePath);
-          
           if (command.data && command.run) {
             client.commands.set(command.data.name, command);
             client.commandsArray.push(command.data.toJSON());
-            const categoryInfo = category ? ` [${category}]` : '';
-            //console.log(`${colors.cyan}[ COMMANDS ]${colors.reset} ${colors.green}Loaded: ${colors.yellow}${command.data.name}${categoryInfo}${colors.reset}`);
           } else {
             const lang = getLangSync();
             console.log(`${colors.cyan}[ COMMANDS ]${colors.reset} ${colors.red}${lang.console?.bot?.commandLoadFailed?.replace('{name}', item.name) || `Failed to load: ${item.name} - Missing data or run property`}${colors.reset}`);
-      }
+          }
         } catch (error) {
           const lang = getLangSync();
           console.error(`${colors.cyan}[ COMMANDS ]${colors.reset} ${colors.red}${lang.console?.bot?.commandLoadError?.replace('{name}', item.name).replace('{message}', error.message) || `Error loading ${item.name}: ${error.message}`}${colors.reset}`);
-    }
+        }
       }
     }
   };
-  
-
   const commandsDir = path.resolve(__dirname, config.commandsDir);
   loadCommandsFromDir(commandsDir);
   const lang = getLangSync();
@@ -245,19 +210,40 @@ const loadCommands = () => {
 
 loadCommands();
 
-
-client.on("raw", (d) => {
+// Discord may emit VOICE_SERVER_UPDATE with endpoint=null while a voice
+// connection is being torn down or renegotiated. Riffy requires a usable
+// endpoint for this packet, so forwarding that partial update throws and
+// creates an unhandled rejection. Wait for the next complete server update.
+client.on("raw", (packet) => {
     const { GatewayDispatchEvents } = require("discord.js");
-    if (![GatewayDispatchEvents.VoiceStateUpdate, GatewayDispatchEvents.VoiceServerUpdate].includes(d.t)) return;
+    if (![GatewayDispatchEvents.VoiceStateUpdate, GatewayDispatchEvents.VoiceServerUpdate].includes(packet.t)) return;
 
-    // Forward Discord voice gateway packets directly to the Riffy instance
-    // initialized by initializePlayer(), matching the original Riffy flow.
     if (!client.riffy || typeof client.riffy.updateVoiceState !== "function") {
         console.warn("[ VOICE HANDSHAKE ] Riffy is not ready; voice packet skipped.");
         return;
     }
 
-    client.riffy.updateVoiceState(d);
+    const payload = packet.d;
+    if (!payload || !payload.guild_id) return;
+
+    if (packet.t === GatewayDispatchEvents.VoiceServerUpdate) {
+        if (typeof payload.endpoint !== "string" || !payload.endpoint.trim() ||
+            typeof payload.token !== "string" || !payload.token.trim()) {
+            console.debug(`[ VOICE HANDSHAKE ] Ignored incomplete VOICE_SERVER_UPDATE for guild ${payload.guild_id}; waiting for a complete update.`);
+            return;
+        }
+    }
+
+    try {
+        const result = client.riffy.updateVoiceState(packet);
+        if (result && typeof result.catch === "function") {
+            result.catch((error) => {
+                console.warn(`[ VOICE HANDSHAKE ] Riffy rejected voice update for guild ${payload.guild_id}: ${error.message}`);
+            });
+        }
+    } catch (error) {
+        console.warn(`[ VOICE HANDSHAKE ] Failed to forward voice update for guild ${payload.guild_id}: ${error.message}`);
+    }
 });
 
 client.login(config.TOKEN || process.env.TOKEN).catch((e) => {
